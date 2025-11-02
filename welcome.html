@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome - Skinder</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom right, #ff9966, #ff5e62);
+      color: #333;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 35px;
+      width: 400px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .logo h1 {
+      font-size: 22px;
+      margin: 0;
+      font-weight: 700;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    strong {
+      color: #000;
+    }
+
+    .rule {
+      margin: 15px 0;
+    }
+
+    .rule strong {
+      font-size: 16px;
+      color: #000;
+    }
+
+    .agree-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .agree-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 15px rgba(255, 94, 98, 0.4);
+    }
+
+    /* Subtle background grid */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 30px 30px;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="skinder-logo.jpeg" alt="Skinder Logo" width="35" style="border-radius:8px;">
+      <h1>Skinder</h1>
+    </div>
+
+    <h2>Welcome to Skinder</h2>
+    <p>Please follow these community rules.</p>
+
+    <div class="rule"><strong>Be Curious.</strong><br>Explore new skills, collaborate on projects, and keep learning.</div>
+    <div class="rule"><strong>Stay Respectful.</strong><br>Treat fellow students and mentors with kindness and professionalism.</div>
+    <div class="rule"><strong>Be Honest.</strong><br>Showcase your genuine skills and achievements—integrity matters.</div>
+    <div class="rule"><strong>Keep It Positive.</strong><br>Encourage, motivate, and uplift the community through your interactions.</div>
+    <div class="rule"><strong>Be Proactive.</strong><br>Report any inappropriate content or misuse of the platform.</div>
+
+    <button id="agreeBtn" class="agree-btn">I agree</button>
+  </div>
+
+  <script>
+    document.getElementById("agreeBtn").addEventListener("click", () => {
+      window.location.href = "username.html"; // Redirect to username input page
+    });
+  </script>
+</body>
+</html>

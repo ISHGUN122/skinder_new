@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preferences - Skinder</title>
+  <link rel="stylesheet" href="preferences.css" />
+</head>
+<body>
+  <h1>What are you here to explore?</h1>
+  <p>Choose one or more areas. You can always change them later.</p>
+
+  <div class="options">
+    <div class="option-card"><span>💻</span>Learn new tech skills</div>
+    <div class="option-card"><span>🤝</span>Collaborate on projects</div>
+    <div class="option-card"><span>💼</span>Find internships</div>
+    <div class="option-card"><span>🎨</span>Showcase my portfolio</div>
+    <div class="option-card"><span>📚</span>Study with peers</div>
+    <div class="option-card"><span>🚀</span>Build my startup idea</div>
+  </div>
+
+  <button class="next-btn" id="nextBtn">Next</button>
+
+  <script>
+    const cards = document.querySelectorAll('.option-card');
+    const nextBtn = document.getElementById('nextBtn');
+    const selected = [];
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('selected');
+        const text = card.textContent.trim();
+
+        if (selected.includes(text)) {
+          selected.splice(selected.indexOf(text), 1);
+        } else {
+          selected.push(text);
+        }
+      });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (selected.length === 0) {
+        alert('Please select at least one option!');
+        return;
+      }
+
+      localStorage.setItem('preferences', JSON.stringify(selected));
+      window.location.href = 'profile-setup.html'; // redirect to next page
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Hub - Skinder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="learning-hub.css" />
+</head>
+<body>
+  <div class="learning-hub">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to the Learning Hub 🎓</h1>
+        <p>Fuel your curiosity, grow your skills, and connect with learners worldwide.</p>
+      </div>
+      <div class="hero-graphics">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="floating-icon icon1" alt="Student" />
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" class="floating-icon icon2" alt="Book" />
+        <img src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png" class="floating-icon icon3" alt="Rocket" />
+        <img src="https://cdn-icons-png.flaticon.com/512/4727/4727495.png" class="floating-icon icon4" alt="Laptop" />
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <header>
+      <h2>Explore Courses 📘</h2>
+      <p>Upskill and grow — choose a course that fits your goals!</p>
+    </header>
+
+    <div class="course-container">
+      <div class="course-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="Web Development" />
+        <h2>Web Development</h2>
+        <p>Master HTML, CSS, JS, and React to build real-world projects.</p>
+        <button class="enroll-btn">Enroll Now</button>
+      </div>
+
+      <div class="course-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2103/2103832.png" alt="Data Science" />
+        <h2>Data Science</h2>
+        <p>Learn Python, Pandas, and Machine Learning with live projects.</p>
+        <button class="enroll-btn">Enroll Now</button>
+      </div>
+
+      <div class="course-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Cloud Computing" />
+        <h2>Cloud Computing</h2>
+        <p>Understand AWS, Azure, and DevOps essentials to scale systems.</p>
+        <button class="enroll-btn">Enroll Now</button>
+      </div>
+
+      <div class="course-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" alt="Cybersecurity" />
+        <h2>Cybersecurity</h2>
+        <p>Protect systems and data while learning ethical hacking basics.</p>
+        <button class="enroll-btn">Enroll Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <p id="popupText"></p>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".enroll-btn");
+    const popup = document.getElementById("popup");
+    const popupText = document.getElementById("popupText");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        popupText.textContent = "🎉 Enrolled Successfully!";
+        popup.classList.add("show");
+
+        const card = btn.closest(".course-card");
+        card.classList.add("enrolled");
+        btn.textContent = "Enrolled";
+        btn.disabled = true;
+
+        setTimeout(() => {
+          popup.classList.remove("show");
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

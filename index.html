@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skinder Launch</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="launch-container">
+    <img src="skinder-logo.jpeg" alt="Skinder Logo" class="logo" />
+    <h1 class="tagline">SWIPE, MATCH, GROW</h1>
+
+    <!-- New Login & Signup Options -->
+    <div class="auth-options">
+      <a href="login.html" class="auth-btn">Login</a>
+      <a href="signup.html" class="auth-btn">Sign Up</a>
+    </div>
+  </div>
+
+  <script>
+    // Logo pop-up animation
+    const logo = document.querySelector('.logo');
+    window.addEventListener('load', () => {
+      logo.classList.add('pop');
+    });
+  </script>
+  <script>
+    window.addEventListener("load", () => {
+      document.body.classList.add("fade-in");
+    });
+  </script>
+  
+</body>
+</html>

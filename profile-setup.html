@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Setup - Skinder</title>
+  <link rel="stylesheet" href="profile-setup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Set Up Your Profile</h1>
+    <p>Let’s personalize your experience</p>
+
+    <form id="profileForm">
+      <div class="image-upload">
+        <label for="profilePic" class="image-label">
+          <img id="previewImage" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Preview" />
+          <span>Upload Photo</span>
+        </label>
+        <input type="file" id="profilePic" accept="image/*" />
+      </div>
+
+      <input type="text" id="fullName" placeholder="Full Name" required />
+      <input type="text" id="course" placeholder="Course (e.g. BCA, B.Tech...)" required />
+      <input type="text" id="interest" placeholder="Your main interest (e.g. Web Dev, AI...)" required />
+      <input type="text" id="hobbies" placeholder="Your hobbies (e.g. Music, Travel, Art)" />
+
+      <button type="submit" class="next-btn">Continue to Dashboard</button>
+    </form>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("profilePic");
+    const preview = document.getElementById("previewImage");
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          preview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value;
+      const course = document.getElementById("course").value;
+      const interest = document.getElementById("interest").value;
+      const hobbies = document.getElementById("hobbies").value;
+      const file = fileInput.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const profileData = {
+            fullName,
+            course,
+            interest,
+            hobbies,
+            profilePic: reader.result, // save image as Base64
+          };
+          localStorage.setItem("profileData", JSON.stringify(profileData));
+          window.location.href = "dashboard.html";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        const profileData = {
+          fullName,
+          course,
+          interest,
+          hobbies,
+          profilePic: null,
+        };
+        localStorage.setItem("profileData", JSON.stringify(profileData));
+        window.location.href = "dashboard.html";
+      }
+    });
+  </script>
+</body>
+</html>

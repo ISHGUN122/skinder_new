@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Skinder</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header>
+      <div class="avatar-container">
+        <div class="avatar"></div>
+        <div class="greeting">
+          <h1 id="welcomeText">Welcome!</h1>
+          <p id="timeGreeting"></p>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <section class="profile-info">
+      <div class="info-card">
+        <h3>Name</h3>
+        <p id="name"></p>
+      </div>
+      <div class="info-card">
+        <h3>Course</h3>
+        <p id="course"></p>
+      </div>
+      <div class="info-card">
+        <h3>Interest</h3>
+        <p id="interest"></p>
+      </div>
+      <div class="info-card">
+        <h3>Hobbies</h3>
+        <p id="hobbies"></p>
+      </div>
+    </section>
+
+    <section class="modules">
+      <h2>Explore Modules</h2>
+      <div class="module-grid">
+        <!-- ✅ CONNECTED TO learning-hub.html -->
+        <div class="module-card" onclick="window.location.href='learning-hub.html'">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Learn">
+          <h3>Learning Hub</h3>
+          <p>Access interactive lessons, quizzes, and skill boosters.</p>
+        </div>
+
+        <div class="module-card" onclick="alert('Coming soon: Project Space!')">
+          <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="Projects">
+          <h3>Project Space</h3>
+          <p>Showcase your projects, collaborate and get feedback.</p>
+        </div>
+
+        <!-- ✅ Connect community zone page -->
+        <div class="module-card" onclick="window.location.href='community-zone.html'">
+          <img src="https://cdn-icons-png.flaticon.com/512/4359/4359963.png" alt="Community">
+          <h3>Community Zone</h3>
+          <p>Connect with other learners, join discussions and events.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const profileData = JSON.parse(localStorage.getItem("profileData"));
+    const hours = new Date().getHours();
+    const greetingText =
+      hours < 12 ? "Good Morning 🌅" :
+      hours < 18 ? "Good Afternoon ☀️" : "Good Evening 🌙";
+
+    document.getElementById("timeGreeting").textContent = greetingText;
+
+    if (profileData) {
+      document.getElementById("welcomeText").textContent = `Welcome, ${profileData.fullName}!`;
+      document.getElementById("name").textContent = profileData.fullName;
+      document.getElementById("course").textContent = profileData.course;
+      document.getElementById("interest").textContent = profileData.interest;
+      document.getElementById("hobbies").textContent = profileData.hobbies || 'Not added';
+
+      const avatar = document.querySelector(".avatar");
+      avatar.style.backgroundImage = `url('${profileData.profilePic || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}')`;
+    } else {
+      window.location.href = "profile-setup.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("profileData");
+      window.location.href = "welcome.html";
+    }
+  </script>
+</body>
+</html>

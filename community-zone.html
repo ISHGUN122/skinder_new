@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Zone - Skinder</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:linear-gradient(to bottom right, #ff9966, #ff5e62);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .card {
+      width: 320px;
+      height: 420px;
+      background: #fff;
+      color: #000;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .card img {
+      width: 100%;
+      height: 70%;
+      object-fit: cover;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      background: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .btn.like {
+      color: #27ae60;
+    }
+
+    .btn.dislike {
+      color: #e74c3c;
+    }
+
+    .popup {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+      font-size: 2rem;
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1000;
+    }
+
+    .popup.show {
+      opacity: 1;
+    }
+
+    @keyframes swipeRight {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateX(300px) rotate(20deg); opacity: 0; }
+    }
+
+    @keyframes swipeLeft {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateX(-300px) rotate(-20deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1> Community Zone</h1>
+  <div class="card" id="profileCard">
+    <img id="profileImg" src="" alt="Profile">
+    <div class="card-content">
+      <h2 id="profileName"></h2>
+      <p id="profileSkill"></p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn dislike" onclick="swipe('left')">👎</button>
+    <button class="btn like" onclick="swipe('right')">👍</button>
+  </div>
+
+  <div class="popup" id="popup">It's a Match! 🎉</div>
+
+  <script>
+    const profiles = [
+      { name: "Aarav Singh", skill: "React Developer", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+      { name: "Ishita Verma", skill: "UI/UX Designer", img: "https://randomuser.me/api/portraits/women/45.jpg" },
+      { name: "Rohan Patel", skill: "Python & AI Enthusiast", img: "https://randomuser.me/api/portraits/men/23.jpg" },
+      { name: "Sneha Das", skill: "Cloud & DevOps Engineer", img: "https://randomuser.me/api/portraits/women/41.jpg" },
+    ];
+
+    let currentIndex = 0;
+
+    const profileImg = document.getElementById("profileImg");
+    const profileName = document.getElementById("profileName");
+    const profileSkill = document.getElementById("profileSkill");
+    const profileCard = document.getElementById("profileCard");
+    const popup = document.getElementById("popup");
+
+    function loadProfile(index) {
+      const profile = profiles[index];
+      profileImg.src = profile.img;
+      profileName.textContent = profile.name;
+      profileSkill.textContent = profile.skill;
+      profileCard.style.opacity = "1";
+      profileCard.style.transform = "translateX(0)";
+    }
+
+    function swipe(direction) {
+      const animation = direction === "right" ? "swipeRight" : "swipeLeft";
+      profileCard.style.animation = `${animation} 0.6s forwards`;
+
+      if (direction === "right") showPopup();
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % profiles.length;
+        profileCard.style.animation = "none";
+        loadProfile(currentIndex);
+      }, 600);
+    }
+
+    function showPopup() {
+      popup.classList.add("show");
+      setTimeout(() => popup.classList.remove("show"), 1500);
+    }
+
+    loadProfile(currentIndex);
+  </script>
+</body>
+</html>
